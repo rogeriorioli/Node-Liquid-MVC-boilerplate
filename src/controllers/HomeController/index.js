@@ -1,15 +1,13 @@
-class HomeController  {
-    index (req, res)  {
-        const data = {
-            title: 'Welcome to Liquid Node MVC',
-            message: 'Porting an app to Liquid and Tailwind!',
-            features: ['MVC Pattern', 'Liquid Template Engine', 'Tailwind CSS'],
-            author: {
-                name: 'Carlos Orioli', 
-                url: 'https://rogerioli.vercel.app',
-                github: 'https://github.com/rogeriorioli'
-            }
-        };
+const HomeModel = require('../../models/HomeModel');
+
+class HomeController {
+    constructor() {
+        this.homeModel = new HomeModel();
+        this.index = this.index.bind(this);
+    }
+
+    index(req, res) {
+        const data = this.homeModel.getHomeData();
         res.render('index', data);
     }
 };

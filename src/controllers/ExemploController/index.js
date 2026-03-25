@@ -1,9 +1,14 @@
+const ExemploModel = require('../../models/ExemploModel');
+
 class ExemploController {
+    constructor() {
+        this.exemploModel = new ExemploModel();
+        this.index = this.index.bind(this);
+    }
+
     index(req, res) {
-        res.render('exemplo', {
-            title: 'Exemplo Controller',
-            message: 'Create your own Controller'
-        });
+        const data = this.exemploModel.getExemploData();
+        res.render('exemplo', data);
     }
 }
 
