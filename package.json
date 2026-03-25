@@ -1,0 +1,22 @@
+{
+  "name": "node_liquid",
+  "version": "1.0.0",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "dev": "concurrently \"nodemon src/app.js\" \"tailwindcss -i ./src/public/css/input.css -o ./src/public/css/output.css --watch\" \"browser-sync start --proxy 'localhost:3000' --files 'src/views/**/*.liquid, src/public/css/output.css, src/**/*.js' --reload-delay 700\"",
+    "build:css": "tailwindcss -i ./src/public/css/input.css -o ./src/public/css/output.css"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "liquidjs": "^10.0.0",
+    "nodemon": "^3.0.0"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.27",
+    "browser-sync": "^3.0.4",
+    "concurrently": "^9.2.1",
+    "postcss": "^8.5.8",
+    "tailwindcss": "^3.4.19"
+  }
+}

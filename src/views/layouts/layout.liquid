@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title | default: 'My App' }}</title>
+    <!-- Tailwind CSS (compiled index.css) -->
+    <link rel="stylesheet" href="/css/output.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+      rel="stylesheet"
+    >
+    <style>
+      body {
+        font-family: 'Inter', sans-serif;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50 text-gray-900 min-h-screen flex flex-col">
+    <header class="bg-green-600 text-white py-6 shadow-md shadow-green-200/50">
+      <div class="container mx-auto px-4 flex justify-between items-center">
+        <h1 class="text-3xl font-extrabold tracking-tight">Liquid Node</h1>
+        <nav>
+          <ul class="flex space-x-6 text-green-100 font-medium tracking-wide">
+            <li><a href="/" class="hover:text-white transition-colors duration-200">Home</a></li>
+            <li>
+              <a
+                href="#"
+                class="hover:text-white transition-colors duration-200 decoration-green-300 underline-offset-4 hover:underline"
+                >About</a
+              >
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-grow container mx-auto px-4 py-8">
+      {% block content -%}
+      {%- endblock %}
+    </main>
+
+    <footer class="bg-gray-100 border-t border-gray-200 py-6">
+      <div class="container mx-auto px-4 text-center text-gray-400 text-sm font-medium">
+        &copy; 2026 - Built with MVC, LiquidJS and Tailwind CSS by Carlos Orioli.
+      </div>
+    </footer>
+  </body>
+</html>
